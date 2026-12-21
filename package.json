@@ -1,0 +1,13 @@
+{
+  "name": "hush-drone",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A heavy, physically modelled drone guitar that plays along with Hush Engine. The first Hush plug-in.",
+  "type": "module",
+  "main": "./drone.mjs",
+  "exports": { ".": "./drone.mjs", "./guitar.js": "./guitar.js" },
+  "homepage": "https://github.com/charlfourie/hush-drone",
+  "author": "Charl Fourie (https://charl.space)",
+  "license": "MIT",
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
