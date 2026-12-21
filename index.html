@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hush Drone</title>
-<meta name="claude:search" content="A playable prototype of a heavy, distorted drone guitar for Hush Engine, a generative ambient music engine. Press play and Hush composes slow, dark chords that a physically modelled guitar plays through distortion, tape echo and a large room. Sliders shape the sound and four dark places change the key. A wall of speaker cabinets in deep red moves with the sound. Also: drone metal or doom synth.">
+<meta name="claude:search" content="Hush Drone, a heavy, distorted drone guitar and the first plug-in for Hush Engine, a generative ambient music engine. Press play and Hush composes slow, dark chords that a physically modelled guitar plays through distortion, tape echo and a large room. Sliders shape the sound and four dark places change the key. A wall of speaker cabinets in deep red moves with the sound. Also: drone metal or doom synth.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -62,6 +62,8 @@ signal:{name:'Last transmission',d:'C pentatonic, sparse and echoing',root:'C',m
 const MIX={drone:.35,pad:.7,pulse:0,motion:0,blips:0};
 const S={place:'freighter',volume:.5,hush:.5,manual:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in S)if(typeof o[k]===typeof S[k])S[k]=o[k]}catch{}
+// settings saved by the first prototype: sliders that differ from their place become settings by hand
+try{const o=!localStorage.getItem(KEY)&&JSON.parse(localStorage.getItem('hush-drone-1')||'null');if(o&&PLACES[o.place]){S.place=o.place;for(const k of['volume','hush'])if(typeof o[k]==='number')S[k]=o[k];for(const k in PARAMS)if(typeof o[k]==='number'&&Math.abs(o[k]-PLACES[o.place].plugins.guitar[k])>.005)S.manual[k]=o[k]}}catch{}
 if(!PLACES[S.place])S.place='freighter';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 $('knobs').innerHTML=KNOBS.map(([k,n,d])=>`<label for="k-${k}">${n}<small>${d}</small><input type="range" id="k-${k}" min="0" max="1" step="0.01"></label>`).join('');
