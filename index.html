@@ -1,122 +1,115 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hush Drone</title>
-<meta name="claude:search" content="Hush Drone, a heavy, distorted drone guitar and the first plug-in for Hush Engine, a generative ambient music engine. Press play and Hush composes slow, dark chords that a physically modelled guitar plays through distortion, tape echo and a large room. Sliders shape the sound and four dark places change the key. A wall of speaker cabinets in deep red moves with the sound. Also: drone metal or doom synth.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="A heavy, distorted drone guitar that plays along with Hush Engine.">
+<meta name="claude:search" content="Hush Drone, a heavy, distorted drone guitar and the first plug-in for Hush Engine, a generative ambient music engine. Press play and Hush composes slow, dark chords that a physically modelled guitar plays through distortion, tape echo and a large room. Sliders shape the sound and four dark places change the key. Six strings of heavy dots ring on near black. Also: drone metal or doom synth.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Crect width='50' height='50' fill='%230b0e0b'/%3E%3Cg fill='%23dce2d7'%3E%3Ccircle cx='5' cy='5' r='4.8'/%3E%3Ccircle cx='25' cy='5' r='4.8'/%3E%3Ccircle cx='45' cy='5' r='4.8'/%3E%3Ccircle cx='5' cy='25' r='4.8'/%3E%3Ccircle cx='25' cy='25' r='4.8'/%3E%3Ccircle cx='45' cy='25' r='4.8'/%3E%3Ccircle cx='5' cy='45' r='4.8'/%3E%3Ccircle cx='25' cy='45' r='4.8'/%3E%3Ccircle cx='45' cy='45' r='4.8'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--red:#7a1b14;--deep:#3b0c0a;--black:#120807;--bone:#f0e2d3;--dim:#c9a99a}
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0b0e0b;--dot:#3b473c;--rest:#3b473c;--soft:#9ba698;--fg:#dce2d7;--lit:#eef05a;--page:clamp(1160px,58vw,1360px);--side:max(24px,calc((100vw - var(--page))/2))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--black);color:var(--bone);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:700;line-height:1.05;margin:0}
-button{font:600 16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:4px;cursor:pointer;color:var(--bone);background:none;border:1px solid #6b3a31;padding:8px 16px}
-button:hover{border-color:var(--bone)}:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
-.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.45 Jost,system-ui,sans-serif;padding:0 var(--side);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,p{margin:0;font-weight:400}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}a:hover{text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:44px;cursor:pointer}:focus-visible{outline:2px solid;outline-offset:5px}[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:84px}.top h1{white-space:nowrap;display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600}.top nav{display:flex;gap:28px}.top nav a,.kin a{text-decoration:none;line-height:44px}.top nav a:hover,.kin a:hover{text-decoration:underline}
+.mark{width:20px;height:20px;fill:currentColor}
+#strings{display:block;width:100%;height:clamp(300px,50vh,480px)}
+.now{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-top:34px}
+#play{display:flex;align-items:center;gap:.26em;font-size:clamp(40px,6vw,82px);font-weight:600;line-height:1.05;letter-spacing:-.045em;text-align:left}#play svg{flex:none;width:.34em;height:.34em;fill:currentColor}
+[aria-pressed=false] .halt,[aria-pressed=true] .go{display:none}
+#now{margin-top:10px;font-size:19px;color:var(--soft)}
+.side{display:flex;align-items:end;gap:32px}.side label{width:210px}
+.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;white-space:nowrap}.link:hover{text-decoration-thickness:2px}
+.words{display:flex;flex-wrap:wrap;gap:0 30px;font-size:23px}.words button{color:var(--soft)}.words button:hover{color:var(--fg)}
+.words :is([aria-pressed=true],[aria-selected=true]){color:var(--fg);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+#places{margin-top:30px}.shape{margin-top:54px}#tabs{font-size:19px;gap:0 24px}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 44px;margin-top:14px;min-height:124px}
+label{display:block}label span{display:flex;justify-content:space-between}label small{display:block;font-size:16px;line-height:1.35;color:var(--soft)}
+input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;--dots:radial-gradient(circle,transparent 4px,var(--bg) 4.7px) 0 50%/14px 14px repeat-x,linear-gradient(90deg,var(--fg) var(--v,50%),var(--rest) var(--v,50%))}
+input::-webkit-slider-runnable-track{height:14px;background:var(--dots)}input::-moz-range-track{height:14px;background:var(--dots)}
+input::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-6px;border-radius:50%;background:var(--fg)}input::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:var(--fg)}
+.about{max-width:60ch;margin-top:48px;color:var(--soft)}
+.kin{display:flex;flex-wrap:wrap;gap:0 30px;margin-top:64px;padding-bottom:36px}.kin span{margin-right:auto;line-height:44px;color:var(--soft)}
+@media(max-width:520px){.top nav a:first-child{display:none}}@media(max-width:820px){#strings{height:clamp(260px,44vh,360px)}.knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.side{width:100%;justify-content:space-between}.words{font-size:21px;gap:0 24px}.now{margin-top:26px}.kin span{width:100%}}
 </style></head><body>
-<style>
-.stage{position:relative;height:clamp(330px,54vh,560px);background:var(--red);overflow:hidden}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage .wrap{position:relative;padding-top:22px}h1{font-size:clamp(34px,5vw,52px)}
-.stage p{margin:4px 0 0;max-width:46ch}
-</style>
-<header class="stage"><canvas id="wall" aria-hidden="true"></canvas>
-<div class="wrap"><h1>Hush Drone</h1><p>Hush writes the chords. Six modelled strings and two very loud amps play them.</p></div></header>
-<style>
-.head{background:#1d0e0c;border-top:6px solid #2c1613;padding-block:20px 28px}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-#play{background:var(--bone);color:var(--black);border-color:var(--bone);font-size:18px;min-width:120px;min-height:52px}
-#now{flex:1 1 220px;color:var(--dim)}#now b{display:block;color:var(--bone);font-weight:600}
-.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 28px;margin-top:22px}
-@media(max-width:820px){.knobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}}
-label{display:block;font-weight:600}label small{display:block;font-weight:400;font-size:14px;color:var(--dim);line-height:1.3;min-height:2.6em}
-input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
-input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#c8372a var(--v,50%),#46241e var(--v,50%))}
-input::-moz-range-track{height:8px;border-radius:4px;background:#46241e}input::-moz-range-progress{height:8px;border-radius:4px;background:#c8372a}
-input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:32px;margin-top:-12px;border-radius:3px;background:var(--bone);border:0}
-input::-moz-range-thumb{width:18px;height:32px;border-radius:3px;background:var(--bone);border:0}
-.places{background:var(--deep);padding-block:24px 36px}h2{font-size:28px}
-#places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-@media(max-width:820px){#places{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#places button{text-align:left;padding:12px 14px;line-height:1.3;border-color:#7d3a30}#places small{display:block;font-weight:400;font-size:14px;color:#dcbcae}
-#places [aria-pressed=true]{background:var(--bone);color:var(--black);border-color:var(--bone)}#places [aria-pressed=true] small{color:#54302a}
-.places p{max-width:68ch;color:#dcbcae;margin:18px 0 0}
-</style>
-<main><section class="head"><div class="wrap"><div class="bar">
-<button id="play" aria-pressed="false">Play</button><button id="hit">Strike the strings</button>
-<div id="now" role="status"><b>Ready</b><span>Start with your volume low. This gets heavy.</span></div></div>
-<div class="knobs" id="knobs"></div></div></section>
-<section class="places"><div class="wrap"><h2>Places</h2><div id="places"></div>
-<p>Changing place sets a new sound, and Hush walks to the new key one note at a time. Headphones or real speakers help: the lowest strings sit between 35 and 65 Hz, which laptops and phones can’t play.</p></div></section></main>
+<header class="top"><h1><svg class="mark" viewBox="0 0 50 50" aria-hidden="true"><circle cx="5" cy="5" r="4.8"/><circle cx="25" cy="5" r="4.8"/><circle cx="45" cy="5" r="4.8"/><circle cx="5" cy="25" r="4.8"/><circle cx="25" cy="25" r="4.8"/><circle cx="45" cy="25" r="4.8"/><circle cx="5" cy="45" r="4.8"/><circle cx="25" cy="45" r="4.8"/><circle cx="45" cy="45" r="4.8"/></svg>Hush Drone</h1><nav><a href="https://hush.charl.space">Hush Engine</a><a href="https://github.com/charlfourie/hush-drone">GitHub</a></nav></header>
+<main><canvas id="strings" aria-hidden="true"></canvas>
+<div class="now"><div><button id="play" aria-pressed="false" aria-describedby="now"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M3 1.5v17L18 10z"/><path class="halt" d="M3 2h5v16H3zM12 2h5v16h-5z"/></svg><span id="name"></span></button>
+<p id="now" role="status">Start with your volume low. This gets heavy.</p></div>
+<div class="side"><button id="hit" class="link">Strike again</button><label for="k-volume"><span>Volume</span><input type="range" id="k-volume" min="0" max="1" step="0.01"></label></div></div>
+<div id="places" class="words" role="group" aria-label="Places"></div>
+<section class="shape" aria-label="Shape the sound"><div id="tabs" class="words" role="tablist" aria-label="Shape the sound"><button role="tab" id="t-amp" aria-controls="amp" aria-selected="true">Amp</button><button role="tab" id="t-space" aria-controls="space" aria-selected="false" tabindex="-1">Space</button></div>
+<div id="amp" class="knobs" role="tabpanel" aria-labelledby="t-amp"></div><div id="space" class="knobs" role="tabpanel" aria-labelledby="t-space" hidden></div></section>
+<p class="about">Hush writes the chords, and six modelled strings play them through two very loud amps. You see all six ringing. Use headphones or real speakers: the lowest strings sit between 35 and 65 Hz, which laptops and phones can’t play.</p></main>
+<footer class="kin"><span>Part of the Hush family</span><a href="https://hush.charl.space">Hush Engine</a><a href="https://studio.charl.space">Hush Studio</a><a href="https://ongoing.charl.space">Ongoing</a></footer>
 <script type="importmap">{"imports":{"hush-engine":"https://cdn.jsdelivr.net/gh/charlfourie/hush-engine@v1.4.0/dist/hush.mjs"}}</script>
 <script type="module">
 import { create, LAYERS, NOTE_NAMES as N } from 'hush-engine';
-import { drone, PARAMS } from './drone.mjs';
+import { drone, PARAMS, powerChord } from './drone.mjs';
+import { draw as strings } from './strings.mjs';
 const $=i=>document.getElementById(i),KEY='hush-drone-2';
-const KNOBS=[...Object.entries(PARAMS).map(([k,d])=>[k,d.label,d.hint]),['hush','Hush','Bells, wind and pads behind the guitar'],['volume','Volume','Overall level']];
+const KNOBS=[...Object.entries(PARAMS).map(([k,d])=>[k,d.label,d.hint]),['hush','Hush','Bells, wind and pads behind the guitar'],['volume']];
 // Each place sets the guitar through the engine: { plugins: { drone: {...} } }. Moving a slider sets it by hand.
 const PLACES={
 freighter:{name:'Dead freighter',d:'A minor, thick and slow',root:'A',mode:'aeolian',tempo:34,hush:.5,plugins:{guitar:{drive:.7,howl:.22,detune:.35,dark:.55,echo:.5,room:.5}}},
 ice:{name:'Under the ice',d:'D Dorian, distant and wet',root:'D',mode:'dorian',tempo:30,hush:.75,plugins:{guitar:{drive:.42,howl:.12,detune:.5,dark:.78,echo:.75,room:.95}}},
 star:{name:'Collapsed star',d:'E minor, all fuzz and feedback',root:'E',mode:'aeolian',tempo:32,hush:.25,plugins:{guitar:{drive:.95,howl:.6,detune:.7,dark:.42,echo:.45,room:.4}}},
 signal:{name:'Last transmission',d:'C pentatonic, sparse and echoing',root:'C',mode:'minpenta',tempo:30,hush:.6,plugins:{guitar:{drive:.55,howl:.4,detune:.2,dark:.65,echo:.92,room:.7}}}};
+const GROUPS={amp:['drive','howl','dark','detune'],space:['echo','room','hush']};
 const MIX={drone:.35,pad:.7,pulse:0,motion:0,blips:0};
+const LOUD=3.5; // brings the guitar's usual loudness, at any volume, to about 1
 const S={place:'freighter',volume:.5,hush:.5,manual:{}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in S)if(typeof o[k]===typeof S[k])S[k]=o[k]}catch{}
 // settings saved by the first prototype: sliders that differ from their place become settings by hand
 try{const o=!localStorage.getItem(KEY)&&JSON.parse(localStorage.getItem('hush-drone-1')||'null');if(o&&PLACES[o.place]){S.place=o.place;for(const k of['volume','hush'])if(typeof o[k]==='number')S[k]=o[k];for(const k in PARAMS)if(typeof o[k]==='number'&&Math.abs(o[k]-PLACES[o.place].plugins.guitar[k])>.005)S.manual[k]=o[k]}}catch{}
 if(!PLACES[S.place])S.place='freighter';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-$('knobs').innerHTML=KNOBS.map(([k,n,d])=>`<label for="k-${k}">${n}<small>${d}</small><input type="range" id="k-${k}" min="0" max="1" step="0.01"></label>`).join('');
-$('places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<button data-p="${k}">${p.name}<small>${p.d}</small></button>`).join('');
+for(const g in GROUPS)$(g).innerHTML=GROUPS[g].map(k=>KNOBS.find(x=>x[0]===k)).map(([k,n,d])=>`<label for="k-${k}"><span>${n}</span><input type="range" id="k-${k}" min="0" max="1" step="0.01"><small>${d}</small></label>`).join('');
+$('places').innerHTML=Object.entries(PLACES).map(([k,p])=>`<button data-p="${k}">${p.name}</button>`).join('');
+const tabs=[...$('tabs').children],openTab=t=>{for(const x of tabs){x.setAttribute('aria-selected',x===t);x.tabIndex=x===t?0:-1;$(x.getAttribute('aria-controls')).hidden=x!==t}};
+for(const t of tabs){t.onclick=()=>openTab(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[1-tabs.indexOf(t)];openTab(n);n.focus()}}}
 const places={};for(const k in PLACES){const{d,hush,...p}=PLACES[k];places[k]={style:'deep',room:'space',bright:.25,density:.16,noise:.45,space:.95,breath:.4,...p}}
 let ctx,hush,guitar,ana,playing=false,busy=false,rest;
-const say=(a,b)=>{$('now').firstChild.textContent=a;$('now').lastChild.textContent=b};
+let held=null,struck=0;
+const say=t=>{$('now').textContent=t},about=()=>PLACES[S.place].d;
 const value=k=>k==='hush'||k==='volume'?S[k]:S.manual[k]??PLACES[S.place].plugins.guitar[k];
 function show(){for(const[k]of KNOBS){const e=$('k-'+k),v=value(k);e.value=v;e.style.setProperty('--v',v*100+'%')}
- for(const b of $('places').children)b.setAttribute('aria-pressed',b.dataset.p===S.place)}
+ for(const b of $('places').children)b.setAttribute('aria-pressed',b.dataset.p===S.place);$('name').textContent=PLACES[S.place].name;$('play').setAttribute('aria-label',`${playing?'Stop':'Play'} ${PLACES[S.place].name}`);$('hit').hidden=!playing}
 // the guitar stands well in front of Hush here; the slider is squared, so its lower half is fine control at low levels
 function apply(){if(!hush)return;hush.setVolume(S.volume**2*.75);
  hush.setMix(Object.fromEntries(LAYERS.map(k=>[k,Math.min(2,(MIX[k]??1)*S.hush*1.6)])));hush.setParams('guitar',S.manual)}
 function build(){
  ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
  hush=create({context:ctx,places,place:S.place,seed:Math.random()*1e9|0,samples:false,volume:S.volume**2*.75,
-  plugins:[drone({gain:.5,onPlay:({notes,time})=>setTimeout(()=>{if(playing)say(PLACES[S.place].name,`Playing ${N[notes[0]%12]+(notes[1]-notes[0]===7?' power chord':' octaves')}, in ${hush.state.key} ${hush.state.mode}`)},Math.max(0,(time-ctx.currentTime)*1000))})]});
+  plugins:[drone({gain:.5,onPlay:({notes,time})=>setTimeout(()=>{if(!playing)return;held=notes;struck=performance.now();say(`${N[notes[0]%12]+(notes[1]-notes[0]===7?' power chord':' octaves')}, in ${hush.state.key} ${hush.state.mode}`)},Math.max(0,(time-ctx.currentTime)*1000))})]});
  hush.on('loaderror',e=>console.warn('Hush Drone:',e.error));
  hush.use('guitar').then(g=>{guitar=g});
  ana=null;
 }
 async function toggle(){if(busy)return;busy=true;try{
- if(playing){playing=false;hush.stop();say('Stopped','The echoes ring out');rest=setTimeout(()=>ctx.suspend(),20000)}
- else{clearTimeout(rest);if(!ctx)build();await ctx.resume();playing=true;apply();hush.start();ana=hush.analyser();say(PLACES[S.place].name,'Tuning up');requestAnimationFrame(draw)}
- $('play').textContent=playing?'Stop':'Play';$('play').setAttribute('aria-pressed',playing);
-}catch(e){console.error(e);ctx=null;hush=null;playing=false;say('No sound here','This browser couldn’t start audio. Try Chrome, Edge or Firefox.')}busy=false}
+ if(playing){playing=false;hush.stop();say('Stopped. The echoes ring out.');rest=setTimeout(()=>ctx.suspend(),20000)}
+ else{clearTimeout(rest);if(!ctx)build();await ctx.resume();playing=true;apply();hush.start();ana=hush.analyser();held=null;say('Tuning up');wake()}
+ $('play').setAttribute('aria-pressed',playing);show();
+}catch(e){console.error(e);ctx=null;hush=null;playing=false;say('This browser couldn’t start audio. Try Chrome, Edge or Firefox.')}busy=false}
 $('play').onclick=toggle;
-$('hit').onclick=()=>{if(!playing)return toggle();guitar?.strike()};
-$('knobs').oninput=e=>{const k=e.target.id.slice(2),v=+e.target.value;if(k==='hush'||k==='volume')S[k]=v;else S.manual[k]=v;e.target.style.setProperty('--v',v*100+'%');apply();save()};
+$('hit').onclick=()=>guitar?.strike();
+document.querySelector('main').oninput=e=>{const k=e.target.id.slice(2),v=+e.target.value;if(k==='hush'||k==='volume')S[k]=v;else S.manual[k]=v;e.target.style.setProperty('--v',v*100+'%');apply();save();if(!playing)wake()};
 // a new place hands every slider back to it
 $('places').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.place=b.dataset.p;S.hush=PLACES[S.place].hush;
- if(hush)hush.setParams('guitar',Object.fromEntries(Object.keys(S.manual).map(k=>[k,null])));S.manual={};show();apply();save();
+ if(hush)hush.setParams('guitar',Object.fromEntries(Object.keys(S.manual).map(k=>[k,null])));S.manual={};show();apply();save();if(!playing){say(about());wake()}
  if(hush)hush.transition(S.place,{at:'beat'})};
 addEventListener('keydown',e=>{if(e.code==='Space'&&!/BUTTON|INPUT/.test(e.target.tagName)){e.preventDefault();toggle()}});
 window.hushDrone={get hush(){return hush},get guitar(){return guitar}};
-// the wall: every cone is pushed by the real low end of the sound
-const cv=$('wall'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');let push=0,loud=0,tail=0;const wave=new Float32Array(2048);
-function draw(){
- const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2);if(cv.width!==(w*d|0)||cv.height!==(h*d|0)){cv.width=w*d|0;cv.height=h*d|0}g.setTransform(d,0,0,d,0,0);
- if(ana&&!still.matches){ana.getFloatTimeDomainData(wave);let e=0,l=0;for(let i=0;i<2048;i++){e+=wave[i]**2;l+=(wave[i]-l)*.01}loud+=(Math.sqrt(e/2048)-loud)*.08;push+=(Math.max(-1,Math.min(1,l*9))-push)*.6}
- const L=Math.min(1,loud*3);
- const sky=g.createLinearGradient(0,0,0,h);sky.addColorStop(0,`rgb(${96+L*60},${20+L*14},15)`);sky.addColorStop(1,`rgb(${150+L*70},${42+L*30},${26+L*10})`);g.fillStyle=sky;g.fillRect(0,0,w,h);
- const top=h*.42,cab=Math.max(170,Math.min(250,h*.5)),n=Math.ceil(w/cab)+1,x0=(w-n*cab)/2;
- for(let i=0;i<n;i++){const x=x0+i*cab,tall=(i*7%3-1)*h*.035,y=top+tall,cw=cab-8;
-  g.fillStyle='#0c0504';g.fillRect(x+6,y-cab*.2,cw-12,cab*.19);g.fillStyle='#2b1310';g.fillRect(x+6,y-cab*.2,cw-12,2);
-  g.fillStyle='#4a241d';g.fillRect(x+16,y-cab*.13,cw-32,cab*.055);g.fillStyle=`rgb(${120+L*135},${30+L*30},25)`;g.beginPath();g.arc(x+cw-14,y-cab*.165,3,0,7);g.fill();
-  g.fillStyle='#d9c3b2';for(let k=0;k<6;k++){g.beginPath();g.arc(x+26+k*(cw-52)/5,y-cab*.103,Math.max(2,cab*.014),0,7);g.fill()}
-  for(let r=0,Y=y;Y<h;r++,Y+=cab){g.fillStyle='#150908';g.fillRect(x,Y,cw,cab-6);g.fillStyle='#34170f';g.fillRect(x,Y,cw,2);g.fillStyle='#0d0504';g.fillRect(x+10,Y+10,cw-20,cab-26);
-   for(let c=0;c<4;c++){const R=cab*.195,cx=x+cw*(c&1?.725:.275),cy=Y+(cab-6)*(c&2?.725:.275),p=push*((i+c)%2?.9:1);
-    g.fillStyle='#2e1511';g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.fillStyle='#120706';g.beginPath();g.arc(cx,cy,R*.92,0,7);g.fill();
-    g.fillStyle=`rgb(${44+p*16+L*30},${20+p*6+L*8},17)`;g.beginPath();g.arc(cx,cy,R*(.8+p*.045),0,7);g.fill();g.fillStyle='#1c0c0a';g.beginPath();g.arc(cx,cy,R*(.55+p*.06),0,7);g.fill();
-    g.fillStyle=`rgb(${78+p*24+L*50},${34+p*8+L*12},27)`;g.beginPath();g.arc(cx,cy,R*(.27+p*.05),0,7);g.fill();g.fillStyle='rgba(240,200,180,.25)';g.beginPath();g.arc(cx-R*.08,cy-R*.09,R*.08,0,7);g.fill()}}}
- if(!playing&&loud<.002){if(tail++>30){tail=0;return}}else tail=0;if(ana&&!still.matches)requestAnimationFrame(draw)}
-new ResizeObserver(()=>{if(!playing)draw()}).observe(cv);
+// the strings: what's held, how long ago it was struck, and how loud it all is right now. Still until you play.
+const cv=$('strings'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)'),wave=new Float32Array(2048);let loud=0,moved=0,last=0,frame=0;
+const wake=()=>{frame||=requestAnimationFrame(draw)};
+function draw(now){frame=0;const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2),W=Math.round(w*d),H=Math.round(h*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}g.setTransform(d,0,0,d,0,0);
+ const dt=Math.min(.1,Math.max(0,(now-last)/1000));last=now;
+ if(ana){ana.getFloatTimeDomainData(wave);let e=0;for(const x of wave)e+=x*x;loud+=(Math.sqrt(e/2048)-loud)*(1-Math.exp(-dt*5))}
+ const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue('--dot'),live=held&&(playing||loud>.002),p=Object.fromEntries(Object.keys(PARAMS).map(k=>[k,value(k)])),place=PLACES[S.place];
+ if(live){if(!still.matches)moved+=dt;strings(g,w,h,{notes:held,age:(now-struck)/1000,level:Math.min(1,loud*LOUD/Math.max(.05,S.volume**2)),t:moved,params:p},ink,css.getPropertyValue('--lit'))}
+ else strings(g,w,h,{notes:powerChord(N.indexOf(place.root),[...Array(12).keys()]),age:playing?-1:9,level:.55,t:place.tempo,params:p},ink,ink);
+ if(playing||live)wake()}
+new ResizeObserver(wake).observe(cv);
 show();
 </script></body></html>
