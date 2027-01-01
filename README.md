@@ -56,6 +56,8 @@ The sound (`guitar.js`) runs on the audio thread as an AudioWorklet. Each string
 
 ## Development
 
+The page is `index.html`; `strings.mjs` draws its six strings in dots from the notes held and the guitar's settings. The look is the Hush family's: near black, dots, [Jost](fonts/LICENSE.txt), and yellow only for what's ringing.
+
 `npm test` checks the tuning (A2 within 15 cents), that the output never clips at full settings, and how the plug-in follows chords and key steps.
 
-Part of the Hush family, alongside [Hush Engine](https://github.com/charlfourie/hush-engine) and, later, Hush Studio. Free and MIT licensed. It's an instrument for musicians, not a replacement for them.
+Part of the Hush family, alongside [Hush Engine](https://github.com/charlfourie/hush-engine) and [Hush Studio](https://studio.charl.space). Free and MIT licensed. It's an instrument for musicians, not a replacement for them.
